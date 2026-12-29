@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Digital Detox — Reclaim Your Focus</title>
+  <meta name="theme-color" content="#2d6a4f">
+  <meta name="description" content="Track your time off social media with a live timer, daily history log, progress graphs, and milestone awards.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Detox">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header / Nav -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c4.97 0 9-4.03 9-9 0-4.97-4.03-9-9-9S3 8.03 3 13c0 4.97 4.03 9 9 9Z"/>
+            <path d="M12 8v5l3 2"/>
+            <path d="M12 2v2"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">Digital Detox</span>
+          <span class="brand-tag">Off social media</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary navigation">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-view="timer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/></svg>
+          <span>Timer</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+          <span>History</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Progress</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="awards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Awards</span>
+          <span class="nav-badge" id="nav-awards-count">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm hidden" id="btn-install" title="Install Digital Detox app">
+          Install App
+        </button>
+        <button class="icon-btn" id="btn-demo" title="Load sample data" aria-label="Load sample data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-settings" title="Data & settings" aria-label="Data and settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-theme" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== VIEW: TIMER ==================== -->
+      <section class="view active" id="view-timer" aria-label="Detox Timer">
+        <div class="hero-grid">
+          <div class="card hero-timer-card">
+            <div class="status-row">
+              <span class="status-pill" id="timer-status-pill">
+                <span class="status-dot"></span>
+                <span id="timer-status-text">Ready to begin</span>
+              </span>
+              <div class="segmented timer-mode-toggle" role="group" aria-label="Timer display mode">
+                <button class="seg-btn active" type="button" data-timer-mode="elapsed" aria-pressed="true">Elapsed</button>
+                <button class="seg-btn" type="button" data-timer-mode="countdown" aria-pressed="false">Countdown</button>
+              </div>
+              <span class="started-label" id="timer-started-label"></span>
+            </div>
+
+            <div class="ring-wrapper">
+              <svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true">
+                <circle class="ring-track" cx="160" cy="160" r="140"/>
+                <circle class="ring-fill" id="timer-ring-fill" cx="160" cy="160" r="140" stroke-dasharray="879.6459" stroke-dashoffset="879.6459"/>
+              </svg>
+              <div class="ring-center">
+                <div class="elapsed-label" id="timer-mode-label">TIME OFF SOCIAL MEDIA</div>
+                <div class="elapsed-primary" id="timer-days-display">0<span class="unit">d</span></div>
+                <div class="elapsed-secondary" id="timer-hms-display">00:00:00</div>
+                <div class="next-milestone-chip" id="next-milestone-chip">
+                  Next goal: <strong>1 Day</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="timer-actions" id="timer-actions">
+              <button class="btn btn-primary btn-lg" id="btn-start">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Start Detox Timer
+              </button>
+              <button class="btn btn-outline btn-lg hidden" id="btn-edit-start">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                Edit Start Time
+              </button>
+              <button class="btn btn-soft-danger btn-lg hidden" id="btn-reset">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Log Slip / Reset
+              </button>
+            </div>
+
+            <p class="mindful-quote" id="mindful-quote"></p>
+          </div>
+
+          <div class="side-stack">
+            <!-- Quick Stats -->
+            <div class="stats-grid-2">
+              <div class="card stat-card">
+                <span class="stat-label">Today Unplugged</span>
+                <span class="stat-value" id="stat-today">0h 0m</span>
+                <span class="stat-sub" id="stat-today-pct">0% of today</span>
+              </div>
+              <div class="card stat-card">
+                <span class="stat-label">Best Streak</span>
+                <span class="stat-value" id="stat-best">0d 0h</span>
+                <span class="stat-sub">All-time record</span>
+              </div>
+              <div class="card stat-card">
+                <span class="stat-label">Total Reclaimed</span>
+                <span class="stat-value" id="stat-total">0h</span>
+                <span class="stat-sub" id="stat-sessions-count">0 sessions</span>
+              </div>
+              <div class="card stat-card">
+                <span class="stat-label">Awards Earned</span>
+                <span class="stat-value" id="stat-awards">0 / 14</span>
+                <span class="stat-sub" id="stat-awards-pct">0% unlocked</span>
+              </div>
+            </div>
+
+            <!-- Next Milestone Card -->
+            <div class="card milestone-preview-card">
+              <div class="card-header-compact">
+                <h3>Next Milestone</h3>
+                <button class="text-link" data-goto="awards">View all</button>
+              </div>
+              <div class="milestone-preview-body" id="next-milestone-card"></div>
+            </div>
+
+            <!-- Recent 7 Days Mini Strip -->
+            <div class="card mini-week-card">
+              <div class="card-header-compact">
+                <h3>Last 7 Days</h3>
+                <button class="text-link" data-goto="progress">See graph</button>
+              </div>
+              <div class="mini-bars" id="mini-week-bars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: HISTORY ==================== -->
+      <section class="view" id="view-history" aria-label="History Log">
+        <div class="view-header">
+          <div>
+            <h1>History Log</h1>
+            <p class="view-subtitle">Daily breakdown of your time off social media, automatically split across midnight.</p>
+          </div>
+          <div class="header-controls">
+            <div class="segmented" role="group" aria-label="History view mode">
+              <button class="seg-btn active" data-history-tab="daily">Daily Log</button>
+              <button class="seg-btn" data-history-tab="sessions">Sessions</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-add-entry">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              Log Past Time
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid-4">
+          <div class="card stat-card">
+            <span class="stat-label">Today</span>
+            <span class="stat-value" id="hist-today">0h 0m</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">7-Day Average</span>
+            <span class="stat-value" id="hist-avg7">0h 0m</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Full Detox Days</span>
+            <span class="stat-value" id="hist-full-days">0</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Logged Days</span>
+            <span class="stat-value" id="hist-total-days">0</span>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div id="history-daily-panel">
+            <div class="history-list" id="daily-log-list"></div>
+          </div>
+          <div id="history-sessions-panel" class="hidden">
+            <div class="history-list" id="sessions-log-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PROGRESS ==================== -->
+      <section class="view" id="view-progress" aria-label="Progress Graph">
+        <div class="view-header">
+          <div>
+            <h1>Progress Graph</h1>
+            <p class="view-subtitle">Visualize your daily detox hours and cumulative time reclaimed.</p>
+          </div>
+          <div class="header-controls">
+            <div class="segmented" role="group" aria-label="Chart range">
+              <button class="seg-btn active" data-range="7">7D</button>
+              <button class="seg-btn" data-range="14">14D</button>
+              <button class="seg-btn" data-range="30">30D</button>
+              <button class="seg-btn" data-range="90">90D</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Chart type">
+              <button class="seg-btn active" data-chart-type="daily">Daily Hours</button>
+              <button class="seg-btn" data-chart-type="cumulative">Cumulative</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-card-top">
+            <div>
+              <h2 id="chart-title">Daily Hours Off Social Media</h2>
+              <p class="chart-subtitle" id="chart-subtitle">Showing the last 7 days</p>
+            </div>
+            <div class="chart-legend" id="chart-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-bar"></span>Hours unplugged</span>
+              <span class="legend-item"><span class="legend-swatch swatch-avg"></span>Period average</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-container">
+            <div class="chart-tooltip hidden" id="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid-4">
+          <div class="card stat-card">
+            <span class="stat-label">Period Total</span>
+            <span class="stat-value" id="prog-total">0h</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Daily Average</span>
+            <span class="stat-value" id="prog-avg">0h 0m</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Best Day</span>
+            <span class="stat-value" id="prog-best-day">0h 0m</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Consistency</span>
+            <span class="stat-value" id="prog-consistency">0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: AWARDS ==================== -->
+      <section class="view" id="view-awards" aria-label="Milestone Awards">
+        <div class="view-header">
+          <div>
+            <h1>Awards & Milestones</h1>
+            <p class="view-subtitle">Celebrate every streak milestone — from your first day to weeks, months, and beyond.</p>
+          </div>
+          <div class="header-controls">
+            <div class="segmented" role="group" aria-label="Filter awards">
+              <button class="seg-btn active" data-award-filter="all">All</button>
+              <button class="seg-btn" data-award-filter="unlocked">Unlocked</button>
+              <button class="seg-btn" data-award-filter="locked">Locked</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card awards-summary-banner">
+          <div class="awards-summary-text">
+            <strong id="awards-banner-title">0 of 14 Milestones Unlocked</strong>
+            <span id="awards-banner-sub">Start your detox timer to begin earning badges.</span>
+          </div>
+          <div class="awards-progress-track">
+            <div class="awards-progress-fill" id="awards-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="category-pills" id="award-categories">
+          <button class="pill active" data-category="all">All Tiers</button>
+          <button class="pill" data-category="days">Days (1–6d)</button>
+          <button class="pill" data-category="weeks">Weeks (1–3w)</button>
+          <button class="pill" data-category="months">Months (1–6m)</button>
+          <button class="pill" data-category="year">Year (1y)</button>
+        </div>
+
+        <div class="awards-grid" id="awards-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confetti canvas for milestone celebrations -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Reset / Log Slip Modal -->
+  <div class="modal-backdrop hidden" id="modal-reset" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-reset-title">Log a Slip & Reset</h2>
+        <button class="icon-btn modal-close" data-close="modal-reset" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Progress isn't lost — your completed stretch of <strong id="reset-duration-preview">0h 0m</strong> will be saved to your history log.</p>
+        <div class="form-group">
+          <label for="reset-note">What pulled you back? <span class="optional">(optional)</span></label>
+          <textarea id="reset-note" rows="3" placeholder="e.g., Boredom, habit before bed, checking messages..."></textarea>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="reset-restart" checked>
+          <span>Immediately start a fresh detox timer</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="modal-reset">Cancel</button>
+        <button class="btn btn-soft-danger" id="btn-confirm-reset">Save & Reset Timer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Start Time Modal -->
+  <div class="modal-backdrop hidden" id="modal-edit-start" role="dialog" aria-modal="true" aria-labelledby="modal-edit-start-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-edit-start-title">Edit Start Time</h2>
+        <button class="icon-btn modal-close" data-close="modal-edit-start" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Already been off social media for a while? Set the exact date and time your current streak began.</p>
+        <div class="form-group">
+          <label for="edit-start-input">Streak start date & time</label>
+          <input type="datetime-local" id="edit-start-input">
+        </div>
+        <div class="preset-chips">
+          <button class="chip" type="button" data-backdate-hours="1">1h ago</button>
+          <button class="chip" type="button" data-backdate-hours="12">12h ago</button>
+          <button class="chip" type="button" data-backdate-hours="24">1 day ago</button>
+          <button class="chip" type="button" data-backdate-hours="72">3 days ago</button>
+          <button class="chip" type="button" data-backdate-hours="168">1 week ago</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="modal-edit-start">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-start">Update Start Time</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Past Entry Modal -->
+  <div class="modal-backdrop hidden" id="modal-add-entry" role="dialog" aria-modal="true" aria-labelledby="modal-add-entry-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-add-entry-title">Log Past Detox Session</h2>
+        <button class="icon-btn modal-close" data-close="modal-add-entry" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="entry-start">Start</label>
+            <input type="datetime-local" id="entry-start">
+          </div>
+          <div class="form-group">
+            <label for="entry-end">End</label>
+            <input type="datetime-local" id="entry-end">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="entry-note">Note <span class="optional">(optional)</span></label>
+          <input type="text" id="entry-note" placeholder="e.g., Weekend phone-free trip">
+        </div>
+        <p class="form-error hidden" id="entry-error"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="modal-add-entry">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-entry">Add Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-settings-title">Data & Preferences</h2>
+        <button class="icon-btn modal-close" data-close="modal-settings" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body settings-stack">
+        <div class="settings-row">
+          <div>
+            <strong>Export History</strong>
+            <p class="settings-desc">Download your sessions and settings as JSON or CSV.</p>
+          </div>
+          <div class="btn-group-inline">
+            <button class="btn btn-outline btn-sm" id="btn-export-json">JSON</button>
+            <button class="btn btn-outline btn-sm" id="btn-export-csv">CSV</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div>
+            <strong>Load Sample Data</strong>
+            <p class="settings-desc">Populate 21 days of realistic demo history to explore charts & awards.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btn-load-demo-modal">Load Demo</button>
+        </div>
+        <div class="settings-row danger-zone">
+          <div>
+            <strong>Clear All Data</strong>
+            <p class="settings-desc">Permanently delete your active timer, history log, and awards.</p>
+          </div>
+          <button class="btn btn-soft-danger btn-sm" id="btn-clear-data">Clear All</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close="modal-settings">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Milestone Celebration Modal -->
+  <div class="modal-backdrop hidden" id="modal-celebrate" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
+    <div class="modal modal-celebrate">
+      <div class="celebrate-icon" id="celebrate-icon"></div>
+      <div class="celebrate-kicker">Milestone Unlocked!</div>
+      <h2 id="celebrate-title">1 Day Off Social Media</h2>
+      <p id="celebrate-desc">You made it through your first full day unplugged.</p>
+      <div class="modal-footer center">
+        <button class="btn btn-primary btn-lg" data-close="modal-celebrate">Keep Going</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
